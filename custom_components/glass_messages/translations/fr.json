@@ -64,6 +64,7 @@
     },
     "delete": {
       "name": "Supprimer une note",
+      "description": "Retire une note du tableau.",
       "fields": {
         "id": {
           "name": "Identifiant du message"
@@ -72,6 +73,7 @@
     },
     "pin": {
       "name": "Épingler ou désépingler une note",
+      "description": "Épingle une note pour qu'elle reste en haut et n'expire jamais, ou la désépingle.",
       "fields": {
         "id": {
           "name": "Identifiant du message"
@@ -83,6 +85,7 @@
     },
     "react": {
       "name": "Réagir à une note",
+      "description": "Ajoute une réaction emoji à une note.",
       "fields": {
         "id": {
           "name": "Identifiant du message"

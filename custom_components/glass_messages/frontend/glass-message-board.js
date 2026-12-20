@@ -5,7 +5,7 @@
  * No build step, no dependencies. Served automatically by the glass_messages integration.
  */
 (() => {
-  const VERSION = "1.3.0";
+  const VERSION = "1.3.1";
   const TAG = "glass-message-board";
   if (customElements.get(TAG)) return;
 

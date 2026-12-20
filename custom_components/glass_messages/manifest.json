@@ -6,7 +6,9 @@
     "notify",
     "person"
   ],
-  "codeowners": [],
+  "codeowners": [
+    "@Degederon"
+  ],
   "config_flow": true,
   "dependencies": [
     "frontend",
@@ -19,5 +21,5 @@
   "issue_tracker": "https://github.com/Degederon/GlassMessageBoard/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "1.3.0"
+  "version": "1.3.1"
 }

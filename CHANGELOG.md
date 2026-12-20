@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.3.1] - 2026-12-20
+
+### Fixed
+
+- The Delete, Pin and React actions now show a description in Home Assistant's action editor, in all four languages.
+
+### Changed
+
+- Ready for the HACS default store: automatic HACS and hassfest checks run on every change and weekly, and the integration lists @Degederon as its code owner.
+
 ## [1.3.0] - 2026-11-01
 
 ### Added

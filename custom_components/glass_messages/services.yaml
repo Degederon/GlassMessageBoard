@@ -60,6 +60,7 @@ post:
 
 delete:
   name: Delete a note
+  description: Remove a note from the board.
   fields:
     id:
       name: Message ID
@@ -69,6 +70,7 @@ delete:
 
 pin:
   name: Pin or unpin a note
+  description: Pin a note so it stays at the top and never expires, or unpin it.
   fields:
     id:
       name: Message ID
@@ -83,6 +85,7 @@ pin:
 
 react:
   name: React to a note
+  description: Add an emoji reaction to a note.
   fields:
     id:
       name: Message ID

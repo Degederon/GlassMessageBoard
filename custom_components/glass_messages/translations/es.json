@@ -64,6 +64,7 @@
     },
     "delete": {
       "name": "Borrar una nota",
+      "description": "Quita una nota del tablón.",
       "fields": {
         "id": {
           "name": "ID del mensaje"
@@ -72,6 +73,7 @@
     },
     "pin": {
       "name": "Fijar o soltar una nota",
+      "description": "Fija una nota para que quede arriba y no caduque nunca, o suéltala.",
       "fields": {
         "id": {
           "name": "ID del mensaje"
@@ -83,6 +85,7 @@
     },
     "react": {
       "name": "Reaccionar a una nota",
+      "description": "Añade una reacción con emoji a una nota.",
       "fields": {
         "id": {
           "name": "ID del mensaje"

@@ -64,6 +64,7 @@
     },
     "delete": {
       "name": "Notiz löschen",
+      "description": "Eine Notiz von der Pinnwand entfernen.",
       "fields": {
         "id": {
           "name": "Nachrichten-ID"
@@ -72,6 +73,7 @@
     },
     "pin": {
       "name": "Notiz anheften oder lösen",
+      "description": "Eine Notiz anheften, damit sie oben bleibt und nie abläuft, oder sie wieder lösen.",
       "fields": {
         "id": {
           "name": "Nachrichten-ID"
@@ -83,6 +85,7 @@
     },
     "react": {
       "name": "Auf eine Notiz reagieren",
+      "description": "Einer Notiz eine Emoji-Reaktion hinzufügen.",
       "fields": {
         "id": {
           "name": "Nachrichten-ID"
