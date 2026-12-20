@@ -1,18 +1,26 @@
 <div align="center">
 
+<img src="https://raw.githubusercontent.com/Degederon/GlassMessageBoard/main/custom_components/glass_messages/brand/icon@2x.png" alt="Glass Message Board icon" width="96">
+
 # Glass Message Board
 
 **A frosted-glass household message board for Home Assistant.**
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
-[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-18BCF2.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
-[![Version](https://img.shields.io/badge/version-1.3.0-6E56CF.svg)](CHANGELOG.md)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-41BDF5.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
+[![Version](https://img.shields.io/badge/version-1.3.1-6E56CF.svg)](CHANGELOG.md)
 [![Languages](https://img.shields.io/badge/languages-English%20%7C%20Deutsch%20%7C%20Espa%C3%B1ol%20%7C%20Fran%C3%A7ais-2E9E6B.svg)](#languages)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 </div>
 
-Beautiful design and ease of use. https://github.com/Degederon/GlassMessageBoard
+Beautiful design and ease of use.
+
+Created by Degederon as a concept Home Assistant integration. Be sure to post your [comments and feedback](https://github.com/Degederon/GlassMessageBoard/issues)!
+
+<p align="center">
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=Degederon&repository=GlassMessageBoard&category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open your Home Assistant instance and open Glass Message Board inside HACS."></a>
+</p>
 
 Glass Message Board turns a wall-mounted tablet into a shared space for household notes. Family members can type, dictate or hand-draw messages, address them to one person or to everyone, and react to each other's notes. Important notes can be pinned; everything else expires on schedule. When the tablet is idle, the board fades into an ambient clock that highlights recent notes.
 
@@ -30,9 +38,11 @@ Glass Message Board turns a wall-mounted tablet into a shared space for househol
 - [Entities and events](#entities-and-events)
 - [Automation examples](#automation-examples)
 - [Permissions and data](#permissions-and-data)
+- [Privacy](#privacy)
 - [WebSocket API](#websocket-api)
 - [Languages](#languages)
 - [Troubleshooting](#troubleshooting)
+- [Comments and feedback](#comments-and-feedback)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -128,6 +138,12 @@ Follow these parts in order. Each one only needs to be done once.
 5. Restart Home Assistant: **Settings → System**, select the power icon (top right), then **Restart Home Assistant**.
 
 **Using HACS (earlier versions)**
+
+The quick way: select this button, confirm your Home Assistant address if asked, then select **Download** and **Download** again.
+
+[![Open your Home Assistant instance and open Glass Message Board inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Degederon&repository=GlassMessageBoard&category=integration)
+
+Or add it by hand:
 
 1. In HACS, open the menu (⋮) and select **Custom repositories**.
 2. Paste `https://github.com/Degederon/GlassMessageBoard`, choose the category **Integration**, and select **Add**.
@@ -426,6 +442,13 @@ To use your own colours from an automation, set `preset: custom` and `colors: "#
 - Up to 200 notes and 30 board members are retained. When the limit is reached, the oldest unpinned notes are removed first.
 - Drawings are stored as compact vector strokes rather than images.
 
+## Privacy
+
+- Everything stays in your own Home Assistant. Notes, drawings, people and settings are saved in Home Assistant's storage folder and never sent to Degederon or any outside server.
+- There is no tracking, no analytics and no account to create.
+- Phone notifications go only through the notify services you pick on the People screen, the same way any Home Assistant notification is sent.
+- **Voice dictation** uses your browser's built-in speech recognition. Some browsers (for example Chrome) send the spoken audio to their maker to turn it into text. If you'd rather avoid that, type or draw your notes instead.
+
 ## WebSocket API
 
 Custom frontends can use the following commands:
@@ -507,10 +530,14 @@ Your browser hasn't loaded the board's display file. Work through these steps in
 | There's no **Delete** button on a note | Only the sender, the recipient or a Home Assistant administrator can delete a note. Anyone can pin or react. |
 | The board still looks like the old version after an update | Restart Home Assistant, then hard-refresh the browser or reset the companion app's frontend cache. From 1.2.2 the integration updates the version number in your resources automatically. On 1.2.1 or older, change the number at the end of the resource URL by hand (**Settings → Dashboards → ⋮ → Resources**). |
 
+## Comments and feedback
+
+This is a concept app, and your ideas shape what comes next. Spotted a problem, or have an idea for the board? [Open an issue](https://github.com/Degederon/GlassMessageBoard/issues/new) and say what you saw or what you'd like. Screenshots help a lot.
+
 ## Contributing
 
 Bug reports and pull requests are welcome. When reporting a problem, please include your Home Assistant version, browser, and any relevant entries from the Home Assistant log.
 
 ## License
 
-Released under the [MIT License](LICENSE).
+[MIT](LICENSE) © 2026 Degederon
