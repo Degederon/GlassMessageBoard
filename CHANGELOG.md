@@ -7,6 +7,9 @@ All notable changes to this project are documented in this file.
 ### Fixed
 
 - The Delete, Pin and React actions now show a description in Home Assistant's action editor, in all four languages.
+- On a sections dashboard the board now fills exactly the space you give it, so it no longer runs over the cards below it. Masonry and panel dashboards, and any height you set in the card's settings, work as before.
+- If the board opens before the integration has finished starting (for example on a wall tablet right after Home Assistant restarts), it now connects by itself within a few seconds instead of staying on "Almost there" until someone reloads the page.
+- Asking an action to delete, pin or react to a note that doesn't exist now gives a clear "No message with id …" message instead of an unexpected error.
 
 ### Changed
 

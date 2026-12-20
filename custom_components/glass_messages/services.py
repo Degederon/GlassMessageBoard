@@ -5,7 +5,7 @@ from __future__ import annotations
 import voluptuous as vol
 
 from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse, callback
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 
 from . import helpers as h
@@ -75,16 +75,16 @@ def async_register_services(hass: HomeAssistant) -> None:
 
     async def delete(call: ServiceCall) -> None:
         if not _board(hass).delete(call.data["id"]):
-            raise HomeAssistantError(f"No message with id {call.data['id']}")
+            raise ServiceValidationError(f"No message with id {call.data['id']}")
 
     async def pin(call: ServiceCall) -> None:
         if _board(hass).set_pinned(call.data["id"], call.data["pinned"]) is None:
-            raise HomeAssistantError(f"No message with id {call.data['id']}")
+            raise ServiceValidationError(f"No message with id {call.data['id']}")
 
     async def react(call: ServiceCall) -> None:
         who = call.data.get("from") or h.person_for_user(hass, call.context.user_id) or "home"
         if _board(hass).toggle_reaction(call.data["id"], call.data["emoji"], who) is None:
-            raise HomeAssistantError(f"No message with id {call.data['id']}")
+            raise ServiceValidationError(f"No message with id {call.data['id']}")
 
     async def clear(call: ServiceCall) -> ServiceResponse:
         return {"removed": _board(hass).clear(call.data["include_pinned"])}
@@ -93,7 +93,7 @@ def async_register_services(hass: HomeAssistant) -> None:
         try:
             choice = h.background(dict(call.data))
         except vol.Invalid as err:
-            raise HomeAssistantError(str(err)) from err
+            raise ServiceValidationError(str(err)) from err
         _board(hass).update_settings(background=choice)
 
     hass.services.async_register(DOMAIN, "post", post, POST_SCHEMA, SupportsResponse.OPTIONAL)

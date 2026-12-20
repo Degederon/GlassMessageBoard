@@ -442,6 +442,7 @@
   };
 
   const STYLE = `
+  :host([grid]) { height:100%; }
   :host { display:block; --gm-radius: 26px; --gm-text: #f4f7ff; --gm-dim: rgba(244,247,255,.66);
     font-family: var(--paper-font-body1_-_font-family, "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif); }
   * { box-sizing:border-box; }
@@ -737,8 +738,22 @@
       };
     }
 
+    // Sections dashboards give each card a fixed grid slot. Fill that slot
+    // instead of sizing to the screen, so the board never overlaps the cards
+    // below it or leaves a gap. A height set in the card's settings still wins.
+    set layout(value) {
+      this._layout = value;
+      this.toggleAttribute("grid", value === "grid");
+      if (this._built) this._applyConfig();
+    }
+
+    get layout() {
+      return this._layout;
+    }
+
     setConfig(config) {
       this._titleDefault = !config || config.title === undefined;
+      this._heightSet = !!(config && config.height);
       this._config = {
         height: "calc(100vh - var(--header-height, 56px) - 16px)",
         ambient_after: 90,
@@ -784,6 +799,7 @@
     }
 
     disconnectedCallback() {
+      clearTimeout(this._retryTimer);
       clearInterval(this._clockTimer);
       clearInterval(this._relTimer);
       clearInterval(this._spotTimer);
@@ -815,12 +831,18 @@
       } catch (err) {
         this._problem = err && (err.code === "unknown_command" || err.code === "not_loaded") ? "setup" : (err && err.message) || String(err);
         this._renderBoard();
+        // The integration may still be starting (for example right after a
+        // Home Assistant restart). Keep trying so a wall tablet recovers on
+        // its own without anyone reloading the page.
+        clearTimeout(this._retryTimer);
+        if (this.isConnected) this._retryTimer = setTimeout(() => this._subscribe(), 10000);
       }
       this._subscribing = false;
     }
 
     _onEvent(ev) {
       if (ev.action === "snapshot") {
+        this._problem = null;
         this._messages = new Map(ev.messages.map((m) => [m.id, m]));
         this._serverConfig = ev.config || {};
         this._members = ev.members || [];
@@ -971,7 +993,7 @@
     _applyConfig() {
       const c = this._config || {};
       const root = this.shadowRoot.querySelector(".root");
-      root.style.setProperty("--gm-height", c.height);
+      root.style.setProperty("--gm-height", this._layout === "grid" && !this._heightSet ? "100%" : c.height);
       root.style.setProperty("--gm-col", `${Number(c.column_width) || 300}px`);
       const title = this._titleDefault ? this._t("default_title") : c.title;
       this.shadowRoot.querySelector(".title").textContent = title || "";
